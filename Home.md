@@ -33,14 +33,15 @@ Persona labels help organize and retrieve evidence. They do not independently ve
 The local application uses FastAPI for its web interface and API, SQLite for profile, company inventory, and role-tracking data, and Python modules for transparent triage and local hybrid evidence retrieval. Job intake uses manually supplied job details. Outreach and technology bridges are drafts; no messages are sent and no applications are submitted automatically.
 
 - [Week 1 — Local Vector Index & Hybrid RAG Search](Week-1-Milestone)
-- [Week 2 — Executive Decision Co-Pilot & SQLite Ingestion](https://github.com/raulkbd101-ai/AI-ProjectsAKR/wiki/Week-2-Milestone:-Executive-Decision-Co%E2%80%90Pilot-&-SQLite-Ingestion)
+- [Week 2 — Executive Decision Co-Pilot & SQLite Ingestion](Week-2-Milestone:-Executive-Decision-Co%E2%80%90Pilot-&-SQLite-Ingestion)
+- [Week 3 — Persona Switcher & Advanced Tech Bridges](Week-3-Milestone:-Persona-Switcher-&-Advanced-Tech-Bridges)
 
 ## Roadmap
 
-**Weeks 3–4 are planned and will be documented as they are implemented:**
+**Week 3 is completed and documented. Week 4 remains planned:**
 
 - Form automation research and safe, human-confirmed workflows
 - Model Context Protocol (MCP) exploration
 - Further evaluation, observability, and governance improvements
 
-These are roadmap items, not completed capabilities. The current Week 2 triage uses transparent rules; it is not an autonomous multi-agent system and does not crawl company career websites.
+These Week 4 items are roadmap items, not completed capabilities. The current Week 2 job triage uses transparent rules; it is not an autonomous multi-agent system and does not crawl company career websites.
