@@ -1,28 +1,22 @@
 # JobG's — Executive Career & Job Application Engine
 
-JobG's is a personal executive career platform for organizing career evidence, evaluating job descriptions, and preparing targeted application materials.
+JobG's is a personal executive career platform for organizing career evidence, evaluating manually supplied job descriptions, and preparing targeted application materials.
 
-The long-term vision is an autonomous job-search engine. The current foundation keeps the candidate in control: it supports evidence-based matching and human review rather than submitting applications automatically.
+The long-term vision is an autonomous job-search engine. The current local MVP keeps the candidate in control: it supports evidence-based retrieval, explainable triage suggestions, and human review. It does not submit applications or send messages automatically.
 
 ## Architecture principles
 
 ### Local-first processing
 
-Candidate evidence and retrieval data stay in a local SQLite database. Semantic embeddings are generated locally through Ollama, so profile content does not need to be sent to a hosted AI service for the Week 1 search workflow.
+Candidate evidence and retrieval data stay in a local SQLite database. Semantic embeddings are generated locally through Ollama for evidence retrieval, so profile content does not need to be sent to a hosted AI service for this workflow.
 
 ### Cost-aware FinOps
 
-Local keyword search and embedding-based retrieval avoid per-query hosted-model charges. A future smart-routing layer can reserve paid frontier models for tasks where their added reasoning is useful, such as carefully reviewed resume tailoring.
+Local keyword search and embedding-based retrieval avoid per-query hosted-model charges. Any future smart-routing layer should reserve hosted models for tasks where they add value and only with clear data handling, cost, and approval behavior.
 
-### Smart token routing
+### Human review
 
-The intended design uses the least costly suitable method for each task:
-
-1. Use local search to retrieve relevant evidence.
-2. Present the retrieved evidence for human review.
-3. Route only selected, higher-value tasks to an external model when needed and authorized.
-
-Any future external-model integration should make its data handling, cost, and approval behavior clear.
+The system presents evidence, triage reasons, and drafts for review. Retrieval relevance is not a job-fit score, proficiency rating, or hiring prediction; claims are candidate-provided and should be substantiated before reuse.
 
 ## Executive personas
 
@@ -36,14 +30,17 @@ Persona labels help organize and retrieve evidence. They do not independently ve
 
 ## Current foundation
 
-The local application uses FastAPI for its web interface, SQLite for profile and application data, and a Python hybrid retrieval tool for evidence search. The Week 1 milestone is documented in [Week 1 — Local Vector Index & Hybrid RAG Search](Week-1-Milestone).
+The local application uses FastAPI for its web interface and API, SQLite for profile, company inventory, and role-tracking data, and Python modules for transparent triage and local hybrid evidence retrieval. Job intake uses manually supplied job details. Outreach and technology bridges are drafts; no messages are sent and no applications are submitted automatically.
+
+- [Week 1 — Local Vector Index & Hybrid RAG Search](Week-1-Milestone)
+- [Week 2 — Executive Decision Co-Pilot & SQLite Ingestion](Week-2-Milestone:-Executive-Decision-Co%E2%80%90Pilot-&-SQLite-Ingestion)
 
 ## Roadmap
 
-**Weeks 2–4 are planned and will be documented as they are implemented:**
+**Weeks 3–4 are planned and will be documented as they are implemented:**
 
-- Multi-Agent Application Governor
-- Form Automation
-- Model Context Protocols (MCP)
+- Form automation research and safe, human-confirmed workflows
+- Model Context Protocol (MCP) exploration
+- Further evaluation, observability, and governance improvements
 
-These are roadmap items, not completed capabilities.
+These are roadmap items, not completed capabilities. The current Week 2 triage uses transparent rules; it is not an autonomous multi-agent system and does not crawl company career websites.
